@@ -14,7 +14,6 @@ export default function Footer() {
         <p>
           <Link to="/organizers">Organizers</Link>
         </p>
-        <p className="island-kicker m-0">Built with love, in rainbow</p>
       </div>
     </footer>
   )
