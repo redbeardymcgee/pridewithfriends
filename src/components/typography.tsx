@@ -5,26 +5,9 @@ interface TextProps {
   className?: string
 }
 
-export function DocsH2({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="justify-self-center text-3xl text-cyan-300">{children}</h2>
-  )
-}
-
-export function DocsH3({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="justify-self-center text-2xl text-cyan-200">{children}</h3>
-  )
-}
-
 export function TutorialText({ children, className }: TextProps) {
   return (
-    <strong
-      className={cn(
-        "rounded px-1 text-blue-500 text-shadow-blue-800 text-shadow-sm",
-        className,
-      )}
-    >
+    <strong className={cn("rounded px-1 text-(--pride-blue)", className)}>
       {children}
     </strong>
   )
@@ -32,12 +15,7 @@ export function TutorialText({ children, className }: TextProps) {
 
 export function ExampleText({ children, className }: TextProps) {
   return (
-    <em
-      className={cn(
-        "rounded px-1 text-orange-300 text-shadow-orange-800 text-shadow-sm",
-        className,
-      )}
-    >
+    <em className={cn("rounded px-1 text-(--pride-orange)", className)}>
       {children}
     </em>
   )
@@ -45,12 +23,7 @@ export function ExampleText({ children, className }: TextProps) {
 
 export function WarningText({ children, className }: TextProps) {
   return (
-    <strong
-      className={cn(
-        "rounded px-1 text-red-400 text-shadow-red-800 text-shadow-sm",
-        className,
-      )}
-    >
+    <strong className={cn("rounded px-1 text-(--destructive)", className)}>
       {children}
     </strong>
   )
@@ -58,9 +31,7 @@ export function WarningText({ children, className }: TextProps) {
 
 export function PrideGradient({ children, className }: TextProps) {
   return (
-    <span className={cn("pride-gradient text-shadow-none", className)}>
-      {children}
-    </span>
+    <span className={cn("pride-gradient-text", className)}>{children}</span>
   )
 }
 
@@ -68,7 +39,7 @@ export function ContactHandle({ children, className }: TextProps) {
   return (
     <span
       className={cn(
-        "rounded-full bg-primary/10 px-1 py-1 font-medium text-primary text-xs",
+        "rounded-full bg-primary/12 px-2 py-1 text-xs font-semibold text-primary ring-1 ring-primary/20",
         className,
       )}
     >
@@ -81,7 +52,7 @@ export function ProseText({ children, className }: TextProps) {
   return (
     <p
       className={cn(
-        "m-0 max-w-3xl text-(--sea-ink-soft) text-base text-shadow-blue-800 text-shadow-sm leading-relaxed",
+        "m-0 max-w-3xl text-base leading-relaxed text-(--ink-soft)",
         className,
       )}
     >

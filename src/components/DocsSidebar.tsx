@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router"
+import { Link, useMatch } from "@tanstack/react-router"
 import {
   Bot,
   Flag,
@@ -16,8 +16,11 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
+  SidebarHeader,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarRail,
+  SidebarTrigger,
   useSidebar,
 } from "#/components/ui/sidebar"
 import { cn } from "#/lib/utils"
@@ -91,11 +94,17 @@ export function DocsSidebar({
   ...props
 }: ComponentProps<typeof Sidebar>) {
   const { isMobile, setOpenMobile } = useSidebar()
+  const match = useMatch({ from: "/docs/$", select: (m) => m.params._splat })
+
   return (
     <Sidebar
       {...props}
       className={cn("top-16 h-[calc(100svh-4rem)]", className)}
     >
+      <SidebarRail />
+      <SidebarHeader className="flex-row justify-end">
+        <SidebarTrigger />
+      </SidebarHeader>
       <div className="mt-5">
         <SidebarContent className="pl-3">
           {groups.map(({ items, label }) => (
@@ -105,18 +114,12 @@ export function DocsSidebar({
                 <SidebarMenuItem className="list-none" key={label}>
                   <SidebarMenuButton
                     asChild
+                    isActive={match === splat}
                     onClick={() => {
                       isMobile && setOpenMobile(false)
                     }}
                   >
-                    <Link
-                      activeProps={{
-                        className: "font-bold",
-                      }}
-                      className="text-slate-300!"
-                      params={{ _splat: splat }}
-                      to="/docs/$"
-                    >
+                    <Link params={{ _splat: splat }} to="/docs/$">
                       <Icon className="inline-block" />
                       {label}
                     </Link>

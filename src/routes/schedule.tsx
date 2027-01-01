@@ -1,34 +1,34 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { ArrowRight, Calendar, Mic, Users } from "lucide-react";
-import { ContactHandle, PrideGradient } from "#/components/typography";
-import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar";
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { createServerFn } from "@tanstack/react-start"
+import { ArrowRight, Calendar, Mic, Users } from "lucide-react"
+import { ContactHandle, PrideGradient } from "#/components/typography"
+import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "#/components/ui/card";
-import { getTwitchUsersByNames } from "#/lib/twitch";
+} from "#/components/ui/card"
+import { getTwitchUsersByNames } from "#/lib/twitch"
 
 interface Participant {
-  name: string;
+  name: string
 }
 
 interface Host {
-  name: string;
-  displayName: string;
-  profilePictureUrl: string;
+  name: string
+  displayName: string
+  profilePictureUrl: string
 }
 
 interface Event {
-  name: string;
+  name: string
   /** ISO UTC string, e.g. "2025-06-22T20:00:00Z" */
-  date: string;
-  hosts: Participant[];
-  participants: Participant[];
-  description: string;
+  date: string
+  hosts: Participant[]
+  participants: Participant[]
+  description: string
 }
 
 const events: Event[] = [
@@ -189,27 +189,27 @@ const events: Event[] = [
     name: "Constellation Partners",
     participants: [],
   },
-];
+]
 
 const getHosts = createServerFn().handler(async () => {
   const names = [
     ...new Set(events.flatMap((e) => e.hosts.map((h) => h.name.toLowerCase()))),
-  ];
-  if (names.length === 0) return new Map();
-  const users = await getTwitchUsersByNames(names);
-  const map = new Map<string, Host>();
+  ]
+  if (names.length === 0) return new Map()
+  const users = await getTwitchUsersByNames(names)
+  const map = new Map<string, Host>()
   for (const user of users ?? []) {
     map.set(user.name.toLowerCase(), {
       displayName: user.displayName,
       name: user.name,
       profilePictureUrl: user.profilePictureUrl,
-    });
+    })
   }
-  return map;
-});
+  return map
+})
 
 function toLocalTime(dateStr: string): string {
-  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone
   return new Intl.DateTimeFormat("en-US", {
     day: "numeric",
     hour: "numeric",
@@ -217,20 +217,20 @@ function toLocalTime(dateStr: string): string {
     month: "short",
     timeZone: userTz,
     timeZoneName: "short",
-  }).format(new Date(dateStr));
+  }).format(new Date(dateStr))
 }
 
 export const Route = createFileRoute("/schedule")({
   component: Schedule,
   loader: async () => {
-    return await getHosts();
+    return await getHosts()
   },
-});
+})
 
 function ParticipantList({ participants }: { participants: Participant[] }) {
-  if (participants.length === 0) return null;
+  if (participants.length === 0) return null
   return (
-    <div className="flex flex-wrap items-center gap-2 text-muted-foreground text-sm">
+    <div className="flex flex-wrap items-center gap-2 text-sm text-(--ink-soft)">
       <Users className="size-3.5 shrink-0" />
       {participants.map((p) => (
         <span key={p.name}>
@@ -238,38 +238,41 @@ function ParticipantList({ participants }: { participants: Participant[] }) {
         </span>
       ))}
     </div>
-  );
+  )
 }
 
 function DateBadge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-lg bg-muted px-3 py-2 font-medium text-muted-foreground text-sm">
-      <Calendar className="size-5" />
+    <span className="inline-flex items-center gap-2 rounded-lg bg-(--secondary) px-3 py-2 text-sm font-medium text-(--secondary-foreground)">
+      <Calendar className="size-5 text-(--pride-violet)" />
       {children}
     </span>
-  );
+  )
 }
 
 function EventCard({ event }: { event: Event }) {
-  const hostMap = Route.useLoaderData();
+  const hostMap = Route.useLoaderData()
   return (
-    <Card>
-      <CardHeader>
+    <Card className="island-shell relative overflow-hidden rounded-2xl p-0 py-0">
+      <div className="pride-gradient-bg h-1 w-full" />
+      <CardHeader className="pt-6">
         <div>
-          <CardTitle className="py-2 text-lg">{event.name}</CardTitle>
+          <CardTitle className="py-2 text-lg text-(--ink)">
+            {event.name}
+          </CardTitle>
           <DateBadge>{toLocalTime(event.date)}</DateBadge>
         </div>
         <CardDescription className="leading-relaxed">
           {event.description}
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 border-t pt-4">
+      <CardContent className="space-y-3 border-t pt-4 pb-6">
         {event.hosts.length > 0 && (
           <div className="flex items-center gap-2">
-            <Mic className="size-3.5 text-muted-foreground" />
+            <Mic className="size-3.5 text-(--ink-mute)" />
             <div className="flex items-center gap-4">
               {event.hosts.map((h) => {
-                const host = hostMap?.get(h.name.toLowerCase());
+                const host = hostMap?.get(h.name.toLowerCase())
                 return (
                   <div
                     className="flex flex-col items-center gap-1 text-center"
@@ -283,7 +286,7 @@ function EventCard({ event }: { event: Event }) {
                     </Avatar>
                     <ContactHandle>{host?.displayName ?? h.name}</ContactHandle>
                   </div>
-                );
+                )
               })}
             </div>
           </div>
@@ -293,18 +296,21 @@ function EventCard({ event }: { event: Event }) {
         )}
       </CardContent>
     </Card>
-  );
+  )
 }
 
 function Schedule() {
   return (
     <div className="mx-auto max-w-2xl items-center space-y-8 px-4 py-8">
       <div>
-        <h2 className="font-bold text-3xl text-foreground">
+        <p className="island-kicker mb-2">June 26–29</p>
+        <h2 className="display-title text-3xl font-bold text-(--ink)">
           <PrideGradient>Pride With Friends</PrideGradient> Events
         </h2>
-        <p className="mt-1">Content schedule for June 26-29</p>
-        <p className="mt-1 text-muted-foreground">
+        <p className="mt-2 text-(--ink-soft)">
+          Content schedule for June 26-29
+        </p>
+        <p className="mt-1 text-(--ink-mute)">
           Interested in joining? The seeded STS1 and STS2 runs are open
           registration for <strong>ANYONE</strong> to play. Contact{" "}
           <ContactHandle>asukii</ContactHandle>,{" "}
@@ -320,7 +326,7 @@ function Schedule() {
       </div>
       <div>
         <Link
-          className="font-medium text-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground"
+          className="font-medium text-(--ink) underline decoration-(--pride-violet)/40 underline-offset-4 hover:decoration-(--pride-violet)"
           to="/leaderboards"
         >
           <span className="inline-flex items-center gap-1">
@@ -330,5 +336,5 @@ function Schedule() {
         </Link>
       </div>
     </div>
-  );
+  )
 }

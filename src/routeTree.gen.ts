@@ -9,33 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as StreamersRouteImport } from './routes/streamers'
-import { Route as ScheduleRouteImport } from './routes/schedule'
-import { Route as OrganizersRouteImport } from './routes/organizers'
-import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DocsRouteRouteImport } from './routes/docs/route'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
+import { Route as OrganizersRouteImport } from './routes/organizers'
+import { Route as ScheduleRouteImport } from './routes/schedule'
+import { Route as StreamersRouteImport } from './routes/streamers'
+import { Route as TypographyRouteImport } from './routes/typography'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
 
-const StreamersRoute = StreamersRouteImport.update({
-  id: '/streamers',
-  path: '/streamers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScheduleRoute = ScheduleRouteImport.update({
-  id: '/schedule',
-  path: '/schedule',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrganizersRoute = OrganizersRouteImport.update({
-  id: '/organizers',
-  path: '/organizers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LeaderboardsRoute = LeaderboardsRouteImport.update({
-  id: '/leaderboards',
-  path: '/leaderboards',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -48,9 +34,29 @@ const DocsRouteRoute = DocsRouteRouteImport.update({
   path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LeaderboardsRoute = LeaderboardsRouteImport.update({
+  id: '/leaderboards',
+  path: '/leaderboards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganizersRoute = OrganizersRouteImport.update({
+  id: '/organizers',
+  path: '/organizers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScheduleRoute = ScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StreamersRoute = StreamersRouteImport.update({
+  id: '/streamers',
+  path: '/streamers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypographyRoute = TypographyRouteImport.update({
+  id: '/typography',
+  path: '/typography',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsSplatRoute = DocsSplatRouteImport.update({
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/organizers': typeof OrganizersRoute
   '/schedule': typeof ScheduleRoute
   '/streamers': typeof StreamersRoute
+  '/typography': typeof TypographyRoute
   '/docs/$': typeof DocsSplatRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/organizers': typeof OrganizersRoute
   '/schedule': typeof ScheduleRoute
   '/streamers': typeof StreamersRoute
+  '/typography': typeof TypographyRoute
   '/docs/$': typeof DocsSplatRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/organizers': typeof OrganizersRoute
   '/schedule': typeof ScheduleRoute
   '/streamers': typeof StreamersRoute
+  '/typography': typeof TypographyRoute
   '/docs/$': typeof DocsSplatRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/organizers'
     | '/schedule'
     | '/streamers'
+    | '/typography'
     | '/docs/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/organizers'
     | '/schedule'
     | '/streamers'
+    | '/typography'
     | '/docs/$'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/organizers'
     | '/schedule'
     | '/streamers'
+    | '/typography'
     | '/docs/$'
   fileRoutesById: FileRoutesById
 }
@@ -131,36 +143,16 @@ export interface RootRouteChildren {
   OrganizersRoute: typeof OrganizersRoute
   ScheduleRoute: typeof ScheduleRoute
   StreamersRoute: typeof StreamersRoute
+  TypographyRoute: typeof TypographyRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/streamers': {
-      id: '/streamers'
-      path: '/streamers'
-      fullPath: '/streamers'
-      preLoaderRoute: typeof StreamersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/schedule': {
-      id: '/schedule'
-      path: '/schedule'
-      fullPath: '/schedule'
-      preLoaderRoute: typeof ScheduleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/organizers': {
-      id: '/organizers'
-      path: '/organizers'
-      fullPath: '/organizers'
-      preLoaderRoute: typeof OrganizersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/leaderboards': {
-      id: '/leaderboards'
-      path: '/leaderboards'
-      fullPath: '/leaderboards'
-      preLoaderRoute: typeof LeaderboardsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -177,11 +169,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/leaderboards': {
+      id: '/leaderboards'
+      path: '/leaderboards'
+      fullPath: '/leaderboards'
+      preLoaderRoute: typeof LeaderboardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organizers': {
+      id: '/organizers'
+      path: '/organizers'
+      fullPath: '/organizers'
+      preLoaderRoute: typeof OrganizersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schedule': {
+      id: '/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof ScheduleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/streamers': {
+      id: '/streamers'
+      path: '/streamers'
+      fullPath: '/streamers'
+      preLoaderRoute: typeof StreamersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/typography': {
+      id: '/typography'
+      path: '/typography'
+      fullPath: '/typography'
+      preLoaderRoute: typeof TypographyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/$': {
@@ -214,6 +234,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrganizersRoute: OrganizersRoute,
   ScheduleRoute: ScheduleRoute,
   StreamersRoute: StreamersRoute,
+  TypographyRoute: TypographyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

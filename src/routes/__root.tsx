@@ -52,7 +52,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body className="wrap:anywhere font-sans antialiased selection:bg-[rgba(79,184,178,0.24)]">
+      <body className="wrap:anywhere font-sans antialiased selection:bg-(--pride-violet)/25 selection:text-(--ink)">
         <Header />
         <TooltipProvider>{children}</TooltipProvider>
         {!pathname.startsWith("/docs") && <Footer />}

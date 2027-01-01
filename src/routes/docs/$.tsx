@@ -53,7 +53,7 @@ function DocPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[hsl(var(--p-color-bg))]">
+    <div className="min-h-screen w-full">
       <article className="prose-ui mx-auto w-full max-w-3xl px-4 py-8">
         <MDXContent code={page.mdx} components={components} />
       </article>

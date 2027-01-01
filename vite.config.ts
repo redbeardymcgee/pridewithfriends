@@ -7,13 +7,11 @@ import rsc from "@vitejs/plugin-rsc"
 import { nitro } from "nitro/vite"
 import { defineConfig } from "vite"
 import svgr from "vite-plugin-svgr"
-import tsconfigPaths from "vite-tsconfig-paths"
 
 const config = defineConfig({
   plugins: [
     contentCollections(),
     devtools(),
-    tsconfigPaths({ projects: ["./tsconfig.json"] }),
     tailwindcss(),
     tanstackStart({
       rsc: {
@@ -30,6 +28,7 @@ const config = defineConfig({
       },
     }),
   ],
+  resolve: { tsconfigPaths: true },
 })
 
 export default config

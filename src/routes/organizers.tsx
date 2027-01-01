@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
+import { PrideGradient } from "#/components/typography"
 import { Avatar, AvatarFallback, AvatarImage } from "#/components/ui/avatar"
 import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card"
 import { getTwitchUsersByNames } from "#/lib/twitch"
@@ -87,59 +88,86 @@ export const Route = createFileRoute("/organizers")({
 function OrganizerCards() {
   const organizers = Route.useLoaderData()
   return (
-    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {organizers.map(({ avatar, bio, name, pronouns, twitch, youtube }) => {
-        return (
-          <Card className="bg-slate-700" key={name}>
-            {/* FIXME: `flex flex-row` is probably more correct, but messes up the youtube image */}
-            <CardHeader className="grid grid-flow-col grid-rows-1">
-              {/* <CardHeader className="flex flex-row"> */}
-              <CardTitle>
-                <div className="flex flex-row pb-2">
-                  {avatar && (
-                    <Avatar className="mr-4 mb-2" size="lg">
-                      <AvatarImage src={avatar} />
-                      <AvatarFallback>
-                        {name.slice(0, 2).toLowerCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
-                  <div className="flex flex-col">
-                    <span className="font-semibold text-2xl text-neutral-400 text-shadow-lg">
-                      {name}
-                    </span>
-                    <span className="font-light text-neutral-400 text-shadow-lg text-sm italic">
-                      {pronouns}
-                    </span>
+    <div className="page-wrap pb-10">
+      <div className="pt-10 pb-6 text-center">
+        <p className="island-kicker mb-2">The crew</p>
+        <h1 className="display-title mb-3 text-4xl font-bold text-(--ink) sm:text-5xl">
+          Organizers
+        </h1>
+        <p className="mx-auto max-w-2xl text-lg text-(--ink-soft)">
+          The people making <PrideGradient>Pride With Friends</PrideGradient>{" "}
+          happen.
+        </p>
+      </div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {organizers.map(({ avatar, bio, name, pronouns, twitch, youtube }) => {
+          return (
+            <Card
+              className="island-shell w-full overflow-hidden rounded-2xl p-0 py-0"
+              key={name}
+            >
+              <div className="pride-gradient-bg h-1 w-full" />
+              {/* FIXME: `flex flex-row` is probably more correct, but messes up the youtube image */}
+              <CardHeader className="grid grid-flow-col grid-rows-1 pt-6">
+                {/* <CardHeader className="flex flex-row"> */}
+                <CardTitle>
+                  <div className="flex flex-row pb-2">
+                    {avatar && (
+                      <Avatar
+                        className="mr-4 mb-2 ring-2 ring-primary/25"
+                        size="lg"
+                      >
+                        <AvatarImage src={avatar} />
+                        <AvatarFallback>
+                          {name.slice(0, 2).toLowerCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                    )}
+                    <div className="flex flex-col">
+                      <span className="text-2xl font-semibold text-(--ink)">
+                        {name}
+                      </span>
+                      <span className="text-sm font-light text-(--ink-mute) italic">
+                        {pronouns}
+                      </span>
+                    </div>
                   </div>
+                </CardTitle>
+                <div className="flex flex-row items-center justify-end">
+                  {twitch && (
+                    <a
+                      aria-label={`${name} on Twitch`}
+                      className="transition hover:opacity-75"
+                      href={`https://twitch.tv/${twitch}`}
+                    >
+                      <TwitchLogo className="px-2" height="30" />
+                    </a>
+                  )}
+                  {/* FIXME: Wanted to use SVG, but it was very broken and YouTube doesn't provide official SVG */}
+                  {youtube && (
+                    <a
+                      aria-label={`${name} on YouTube`}
+                      className="transition hover:opacity-75"
+                      href={youtube}
+                    >
+                      <img
+                        alt="YouTube icon"
+                        className="px-2"
+                        height="60"
+                        src="/icons/youtube.png"
+                        width="60"
+                      />
+                    </a>
+                  )}
                 </div>
-              </CardTitle>
-              <div className="flex flex-row items-center justify-end">
-                {twitch && (
-                  <a href={`https://twitch.tv/${twitch}`}>
-                    <TwitchLogo className="px-2" height="30" />
-                  </a>
-                )}
-                {/* FIXME: Wanted to use SVG, but it was very broken and YouTube doesn't provide official SVG */}
-                {youtube && (
-                  <a href={youtube}>
-                    <img
-                      alt="YouTube icon"
-                      className="px-2"
-                      height="60"
-                      src="/icons/youtube.png"
-                      width="60"
-                    />
-                  </a>
-                )}
-              </div>
-            </CardHeader>
-            <CardContent className="font-medium text-lg text-shadow-lg">
-              {bio}
-            </CardContent>
-          </Card>
-        )
-      })}
+              </CardHeader>
+              <CardContent className="pb-6 text-lg font-medium text-(--ink-soft)">
+                {bio}
+              </CardContent>
+            </Card>
+          )
+        })}
+      </div>
     </div>
   )
 }

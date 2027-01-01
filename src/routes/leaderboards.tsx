@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 import {
+  coreRowModelsFeature,
   createColumnHelper,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
+  createCoreRowModel,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table"
 import { ExternalLink, Medal, Trophy } from "lucide-react"
 import { useMemo } from "react"
+import { PrideGradient } from "#/components/typography"
 import {
   Card,
   CardContent,
@@ -70,7 +72,12 @@ const challengeRuns: ChallengeRun[] = [
         rank: 1,
         score: 3470,
       },
-      { player: "k0v00", rank: 2, score: 3392, clipUrl: "https://www.twitch.tv/videos/2806941701" },
+      {
+        clipUrl: "https://www.twitch.tv/videos/2806941701",
+        player: "k0v00",
+        rank: 2,
+        score: 3392,
+      },
       { player: "TBD", rank: 3, score: 0 },
     ],
   },
@@ -80,7 +87,12 @@ const challengeRuns: ChallengeRun[] = [
     label: "Get Glamourous",
     rankingMetric: "percentage",
     seeded: [
-      { percentage: 100, player: "tckmn_", rank: 1, clipUrl: "https://www.youtube.com/watch?v=gTEcJQQZD7I"},
+      {
+        clipUrl: "https://www.youtube.com/watch?v=gTEcJQQZD7I",
+        percentage: 100,
+        player: "tckmn_",
+        rank: 1,
+      },
       { percentage: 0, player: "TBD", rank: 2 },
       { percentage: 0, player: "TBD", rank: 3 },
     ],
@@ -96,7 +108,12 @@ const challengeRuns: ChallengeRun[] = [
     label: "Luxury Gay Space",
     rankingMetric: "gold",
     seeded: [
-      { gold: 78741, player: "tckmn_", rank: 1, clipUrl: "https://www.twitch.tv/videos/2806422870"},
+      {
+        clipUrl: "https://www.twitch.tv/videos/2806422870",
+        gold: 78741,
+        player: "tckmn_",
+        rank: 1,
+      },
       { gold: 0, player: "TBD", rank: 2 },
       { gold: 0, player: "TBD", rank: 3 },
     ],
@@ -122,7 +139,12 @@ const challengeRuns: ChallengeRun[] = [
       { player: "TBD", rank: 3, time: "TBD" },
     ],
     unseeded: [
-      { player: "Jack McNally", rank: 1, time: "3:12:34", clipUrl: "https://www.youtube.com/watch?v=-rmOijXrwGw" },
+      {
+        clipUrl: "https://www.youtube.com/watch?v=-rmOijXrwGw",
+        player: "Jack McNally",
+        rank: 1,
+        time: "3:12:34",
+      },
       { player: "TBD", rank: 2, time: "TBD" },
       { player: "TBD", rank: 3, time: "TBD" },
     ],
@@ -132,11 +154,11 @@ const challengeRuns: ChallengeRun[] = [
 function getRowClassName(rank: number) {
   switch (rank) {
     case 1:
-      return "bg-yellow-500/10 hover:bg-yellow-500/15"
+      return "bg-(--pride-yellow)/15 hover:bg-(--pride-yellow)/25"
     case 2:
-      return "bg-gray-500/10 hover:bg-gray-500/15"
+      return "bg-(--pride-blue)/10 hover:bg-(--pride-blue)/20"
     case 3:
-      return "bg-orange-500/10 hover:bg-orange-500/15"
+      return "bg-(--pride-orange)/15 hover:bg-(--pride-orange)/25"
     default:
       return ""
   }
@@ -146,21 +168,21 @@ function RankCell({ rank }: { rank: number }) {
   switch (rank) {
     case 1:
       return (
-        <span className="flex items-center gap-1 text-yellow-500">
+        <span className="flex items-center gap-1 text-(--pride-yellow)">
           <Medal className="size-3" />
           <span>1</span>
         </span>
       )
     case 2:
       return (
-        <span className="flex items-center gap-1 text-gray-400">
+        <span className="flex items-center gap-1 text-(--pride-blue)">
           <Medal className="size-3" />
           <span>2</span>
         </span>
       )
     case 3:
       return (
-        <span className="flex items-center gap-1 text-orange-600">
+        <span className="flex items-center gap-1 text-(--pride-orange)">
           <Medal className="size-3" />
           <span>3</span>
         </span>
@@ -170,7 +192,12 @@ function RankCell({ rank }: { rank: number }) {
   }
 }
 
-const columnHelper = createColumnHelper<ChallengeSubmission>()
+const features = tableFeatures({
+  coreRowModel: createCoreRowModel(),
+  coreRowModelsFeature,
+})
+
+const columnHelper = createColumnHelper<typeof features, ChallengeSubmission>()
 
 function SubmissionTable({
   challengeName,
@@ -222,10 +249,10 @@ function SubmissionTable({
     [challengeName, metricColumn],
   )
 
-  const table = useReactTable({
-    columns,
+  const table = useTable({
+    columns: columnHelper.columns(columns),
     data: submissions,
-    getCoreRowModel: getCoreRowModel(),
+    features,
   })
 
   return (
@@ -235,9 +262,8 @@ function SubmissionTable({
           <TableRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => (
               <TableHead key={header.id}>
-                {flexRender(
-                  header.column.columnDef.header,
-                  header.getContext(),
+                {header.isPlaceholder ? null : (
+                  <table.FlexRender header={header} />
                 )}
               </TableHead>
             ))}
@@ -247,9 +273,9 @@ function SubmissionTable({
       <TableBody>
         {table.getRowModel().rows.map((row) => (
           <TableRow className={getRowClassName(row.original.rank)} key={row.id}>
-            {row.getVisibleCells().map((cell) => (
+            {row.getAllCells().map((cell) => (
               <TableCell key={cell.id}>
-                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                <table.FlexRender cell={cell} />
               </TableCell>
             ))}
           </TableRow>
@@ -265,19 +291,22 @@ function RunTypeLabel({ children }: { children: React.ReactNode }) {
 
 function ChallengeRunCard({ challenge }: { challenge: ChallengeRun }) {
   return (
-    <Card>
-      <CardHeader>
+    <Card className="island-shell relative overflow-hidden rounded-2xl p-0 py-0">
+      <div className="pride-gradient-bg h-1 w-full" />
+      <CardHeader className="pt-6">
         <div className="flex justify-between gap-3">
           <div className="space-y-1">
-            <CardTitle className="text-lg">{challenge.label}</CardTitle>
+            <CardTitle className="text-lg text-(--ink)">
+              {challenge.label}
+            </CardTitle>
             <CardDescription className="leading-relaxed">
               {challenge.description}
             </CardDescription>
           </div>
-          <Trophy className="text-muted-foreground" />
+          <Trophy className="text-(--pride-violet)" />
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pb-6">
         <div className="space-y-6">
           <div>
             <RunTypeLabel>Unseeded</RunTypeLabel>
@@ -308,10 +337,11 @@ export const Route = createFileRoute("/leaderboards")({
 function ChallengeRuns() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <h2 className="font-bold text-3xl text-foreground">
-        Month-Long Challenge Runs
+      <p className="island-kicker mb-2">Challenge runs</p>
+      <h2 className="display-title text-3xl font-bold text-(--ink)">
+        Month-Long <PrideGradient>Challenge Runs</PrideGradient>
       </h2>
-      <p className="mt-1 text-muted-foreground">
+      <p className="mt-2 text-(--ink-soft)">
         <Link params={{ _splat: "challenge-runs" }} to="/docs/$">
           Submit your runs
         </Link>{" "}
